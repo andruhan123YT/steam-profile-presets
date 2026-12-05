@@ -1,31 +1,35 @@
 # Privacy Policy — Steam Profile Presets
 
-_Last updated: 2026-05-24_
+_Last updated: 2026-12-05_
 
 ## Summary
 
 Steam Profile Presets is a browser extension that lets you save and restore
 Steam profile customization sets (background, frame, mini-profile, animated
-avatar, theme, showcases, avatar image). The extension stores data **only on
-your own computer**, in the browser's local extension storage. No data is
-collected, transmitted, or shared with the developer or any third party
-beyond Steam itself, which is required for the extension to function.
+avatar, game profile, profile theme, favourite badge, showcases, avatar
+image). The extension stores data **only on your own computer**, in the
+browser's local extension storage. No data is collected, transmitted, or
+shared with the developer or any third party beyond Steam itself, which is
+required for the extension to function.
 
 ## What data the extension handles
 
 The extension processes the following data **only when you explicitly press a
 button** ("Save current customization", "Apply", "Export", "Import"):
 
-- **Steam profile customization items** (IDs and names of equipped frames,
-  backgrounds, themes, showcase configurations).
-- **Your Steam ID** of the currently logged-in account, read from the active
-  steamcommunity.com tab.
-- **A short-lived Steam Web API token** (`webapi_token`), retrieved from
-  your authenticated Steam session. Used in-memory only for the duration of
-  a save/apply operation. Never stored to disk.
+- **Steam profile customization items** (IDs, names and preview images of
+  equipped frames, backgrounds, game profile, theme, favourite badge,
+  showcase configurations).
+- **Your Steam ID** of the currently logged-in account, read from your
+  steamcommunity.com session.
 - **Your avatar image** (only if the "Avatar image" checkbox is enabled when
   saving). Stored as a base64 data URL inside the corresponding preset.
 - **Preset name** that you type yourself.
+
+The extension does not read, store, or transmit your Steam password, login
+cookies, or any access token. Requests to Steam are authenticated by your
+browser's existing steamcommunity.com session, exactly as when you edit your
+profile on the Steam website yourself.
 
 ## Where the data is stored
 
@@ -47,12 +51,12 @@ which produces a file you can save or share at your own discretion.
 To do its job, the extension talks to Steam's own endpoints from your
 browser, using your existing Steam session:
 
-- `steamcommunity.com` — read profile/inventory data, upload avatar, save
-  showcase configuration.
-- `api.steampowered.com` — read currently equipped items and apply the
-  selected ones (Steam Web API).
+- `steamcommunity.com` — read your equipped items, inventory, profile edit
+  page and avatar address; apply items, theme and favourite badge through
+  the same service endpoints the Steam profile editor uses; upload the
+  avatar; save showcase configuration.
 - `*.steamstatic.com` — download your avatar image when "Avatar image" is
-  enabled.
+  enabled, and load item preview thumbnails shown in the popup.
 
 These requests are made directly from your browser to Steam. They do not
 pass through any server controlled by the developer.
@@ -60,9 +64,9 @@ pass through any server controlled by the developer.
 ## Permissions justification
 
 - `storage` — to save your presets locally.
-- Host permissions for `steamcommunity.com`, `api.steampowered.com`, and
-  `*.steamstatic.com` — required to read and apply Steam profile
-  customization.
+- Host permissions for `steamcommunity.com` and `*.steamstatic.com` —
+  required to read and apply Steam profile customization and to show
+  preset previews.
 
 ## Your control
 
